@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Oumar Touré — Développeur Full-Stack & Mobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#060D1A;--bg1:#0A1628;--bg2:#0F1E35;--bg3:#152444;--border:rgba(255,255,255,.07);--border2:rgba(14,165,233,.25);--cyan:#06B6D4;--blue:#0EA5E9;--blue2:#38BDF8;--green:#10B981;--amber:#F59E0B;--text:#F0F6FF;--muted:#7A9BBF;--dim:#3D5A7A;--r:12px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.6;overflow-x:hidden}
+.cursor-glow{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.05) 0%,transparent 70%);pointer-events:none;z-index:0;transform:translate(-50%,-50%);transition:left .15s,top .15s}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:all .3s}
+nav.scrolled{background:rgba(6,13,26,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'JetBrains Mono',monospace;font-size:.95rem;color:var(--text)}.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s}.nav-links a:hover{color:var(--text)}
+.nav-cta{background:var(--blue);color:#fff;padding:9px 20px;border-radius:8px;font-size:.875rem;font-weight:600;text-decoration:none;transition:all .2s}.nav-cta:hover{background:var(--cyan);transform:translateY(-1px)}
+#hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 60px;position:relative}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(14,165,233,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,black 40%,transparent 100%)}
+.hero-inner{max-width:1100px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);border-radius:100px;padding:6px 14px;font-size:.78rem;font-weight:600;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-bottom:24px}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;margin-bottom:20px}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.3)}
+.hero-sub{font-size:1.05rem;color:var(--muted);max-width:480px;line-height:1.75;margin-bottom:36px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px}
+.btn-main{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;padding:13px 28px;border-radius:10px;font-weight:700;font-size:.95rem;text-decoration:none;transition:all .25s;box-shadow:0 0 30px rgba(14,165,233,.2)}.btn-main:hover{transform:translateY(-2px);box-shadow:0 0 45px rgba(14,165,233,.35)}
+.btn-out{border:1px solid var(--border2);color:var(--blue2);padding:13px 28px;border-radius:10px;font-weight:600;font-size:.95rem;text-decoration:none;transition:all .25s}.btn-out:hover{background:rgba(14,165,233,.08)}
+.hero-stats{display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.stat{flex:1;padding:18px 16px;border-right:1px solid var(--border)}.stat:last-child{border-right:none}
+.stat-n{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:500;line-height:1}.stat-n span{color:var(--cyan)}
+.stat-l{font-size:.7rem;color:var(--muted);margin-top:4px;line-height:1.3}
+.stack-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;font-family:'JetBrains Mono',monospace;position:relative}
+.sc-title{font-size:.7rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.sc-line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}.sc-line:last-child{border-bottom:none}
+.sc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sc-label{font-size:.82rem;color:var(--muted);flex:1}.sc-val{font-size:.82rem}
+.float-badge{position:absolute;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.3);border-radius:8px;padding:8px 14px;font-size:.75rem;font-weight:600;color:var(--cyan);white-space:nowrap}
+.container{max-width:1100px;margin:0 auto;padding:0 32px}
+section{padding:110px 0;position:relative}
+.sec-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.sec-sub{color:var(--muted);font-size:1rem;max-width:540px;margin-bottom:64px;line-height:1.7}
+#projects{background:var(--bg1)}
+.project-block{margin-bottom:80px;padding-bottom:80px;border-bottom:1px solid var(--border)}.project-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.pb-inner{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:start}
+.pb-inner.rev{direction:rtl}.pb-inner.rev>*{direction:ltr}
+.pb-tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:18px}
+.tag-live{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);color:#34D399}
+.tag-live::before{content:'';width:5px;height:5px;border-radius:50%;background:#34D399;animation:blink 1.5s infinite}
+.tag-dev{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.22);color:#FCD34D}
+.tag-client{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);color:#C4B5FD}
+.pb-name{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.pb-type{font-size:.88rem;color:var(--cyan);font-weight:600;margin-bottom:20px}
+.pb-desc{color:var(--muted);font-size:.97rem;line-height:1.78;margin-bottom:28px}
+.cs-blocks{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
+.cs-block{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.cs-block-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.cs-block-text{font-size:.9rem;color:var(--muted);line-height:1.65}.cs-block-text strong{color:var(--text);font-weight:600}
+.pb-stack{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:28px}
+.stag{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:.75rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.stag.hi{background:rgba(14,165,233,.08);border-color:rgba(14,165,233,.2);color:var(--blue2)}
+.pb-links{display:flex;gap:12px}
+.pb-link{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;text-decoration:none;padding:9px 18px;border-radius:8px;transition:all .2s}
+.pb-link.primary{background:var(--blue);color:#fff}.pb-link.primary:hover{background:var(--cyan)}
+.pb-link.ghost{border:1px solid var(--border2);color:var(--blue2)}.pb-link.ghost:hover{background:rgba(14,165,233,.07)}
+.phone-wrap{display:flex;justify-content:center;align-items:flex-start;padding-top:20px}
+.phone{width:220px;height:460px;background:var(--bg3);border:2px solid rgba(255,255,255,.12);border-radius:36px;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.phone::before{content:'';position:absolute;top:16px;left:50%;transform:translateX(-50%);width:60px;height:5px;background:rgba(255,255,255,.15);border-radius:100px;z-index:10}
+.phone-screen{position:absolute;inset:28px 8px 8px;border-radius:26px;overflow:hidden}
+.screen-coxer{background:#0A1628;padding:16px 14px}
+.app-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.app-logo{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:500;color:var(--blue2)}
+.app-notif{width:28px;height:28px;background:rgba(14,165,233,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.7rem}
+.map-zone{background:linear-gradient(135deg,#0D2A4A,#0A1F38);border-radius:12px;height:140px;margin-bottom:12px;position:relative;overflow:hidden;border:1px solid rgba(14,165,233,.15)}
+.map-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.map-dot::after{content:'';position:absolute;inset:-6px;border-radius:50%;background:rgba(6,182,212,.2);animation:ping 2s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.2);opacity:0}}
+.map-line{position:absolute;width:60%;height:2px;background:linear-gradient(90deg,transparent,rgba(14,165,233,.5),transparent);top:50%;left:20%}
+.map-dest{position:absolute;bottom:8px;right:10px;width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green)}
+.trip-card{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.07)}
+.trip-row{display:flex;justify-content:space-between;align-items:center;font-size:.65rem;margin-bottom:5px}.trip-row:last-child{margin-bottom:0}
+.trip-label{color:var(--dim)}.trip-val{color:var(--text);font-weight:600}.trip-val.green{color:var(--green)}
+.score-badge{background:rgba(6,182,212,.15);border:1px solid rgba(6,182,212,.25);border-radius:6px;padding:3px 8px;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--cyan)}
+.bottom-bar{display:flex;gap:6px;margin-top:10px}
+.btn-sm{flex:1;padding:8px;border-radius:8px;font-size:.65rem;font-weight:700;text-align:center}
+.btn-sm.main{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff}
+.btn-sm.sec{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--border)}
+.screen-bill{background:#060D1A;padding:16px 14px}
+.bill-balance{text-align:center;padding:14px 0 10px}
+.bill-bal-label{font-size:.6rem;color:var(--dim);margin-bottom:4px;letter-spacing:.08em;text-transform:uppercase}
+.bill-bal-val{font-size:1.4rem;font-weight:800;font-family:'JetBrains Mono',monospace}
+.bill-bal-sub{font-size:.6rem;color:var(--green);margin-top:2px}
+.operators{display:flex;gap:5px;margin-bottom:10px}
+.op-chip{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:7px;padding:6px 4px;text-align:center;font-size:.55rem;color:var(--muted)}
+.op-chip span{display:block;font-weight:700;font-size:.65rem;margin-bottom:1px}
+.op-chip.wave span{color:#00C4B4}.op-chip.orange span{color:#FF6B00}.op-chip.free span{color:#E31E25}
+.pay-link-box{background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.2);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.pay-link-label{font-size:.58rem;color:var(--cyan);margin-bottom:3px;font-weight:600}
+.pay-link-url{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:var(--muted)}
+.bill-txn{background:rgba(255,255,255,.03);border-radius:8px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;border:1px solid var(--border)}
+.txn-info{font-size:.62rem}.txn-name{color:var(--text);font-weight:600;margin-bottom:1px}.txn-date{color:var(--dim)}
+.txn-amt{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:600;color:var(--green)}
+.screen-data{background:#060D1A;padding:14px 12px}
+.chat-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.ai-avatar{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#7C3AED,#0EA5E9);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff}
+.chat-name{font-size:.72rem;font-weight:600}.chat-status{font-size:.58rem;color:var(--green);margin-top:1px}
+.file-chip{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);border-radius:7px;padding:6px 9px;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.file-info{font-size:.58rem}.file-name{color:var(--text);font-weight:600;margin-bottom:1px}.file-size{color:var(--dim)}
+.msg{border-radius:10px;padding:7px 9px;margin-bottom:6px;font-size:.62rem;line-height:1.5}
+.msg.user{background:rgba(14,165,233,.12);color:var(--text);border:1px solid rgba(14,165,233,.15);margin-left:16px}
+.msg.ai{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--border)}.msg.ai strong{color:var(--text);font-weight:600}
+.typing{display:flex;gap:3px;align-items:center;padding:6px 9px;background:rgba(255,255,255,.04);border-radius:10px;width:fit-content;border:1px solid var(--border)}
+.typing span{width:5px;height:5px;background:var(--blue);border-radius:50%;animation:bounce .9s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.screen-mobiliz{background:#0A1628;padding:14px 12px}
+.mob-title{font-size:.72rem;font-weight:700;margin-bottom:2px}.mob-sub{font-size:.58rem;color:var(--dim);margin-bottom:10px}
+.fleet-stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px}
+.fleet-stat{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:8px}
+.fs-val{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:600;line-height:1}.fs-val.amber{color:var(--amber)}.fs-val.cyan{color:var(--cyan)}.fs-val.green{color:var(--green)}
+.fs-label{font-size:.52rem;color:var(--dim);margin-top:2px}
+.vehicle-row{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:7px 9px;display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.veh-icon{width:26px;height:26px;background:rgba(14,165,233,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+.veh-info{flex:1;font-size:.58rem}.veh-name{color:var(--text);font-weight:600;margin-bottom:1px}.veh-status{color:var(--dim)}
+.veh-badge{padding:3px 7px;border-radius:5px;font-size:.52rem;font-weight:700}
+.veh-badge.avail{background:rgba(16,185,129,.12);color:#34D399}.veh-badge.busy{background:rgba(245,158,11,.1);color:#FCD34D}
+.metrics-strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:48px 0}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.mg-item{padding:0 32px;border-right:1px solid var(--border);text-align:center}.mg-item:last-child{border-right:none}
+.mg-n{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:500;line-height:1}.mg-n em{font-style:normal;color:var(--cyan)}
+.mg-l{font-size:.75rem;color:var(--muted);margin-top:5px}
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:24px;transition:border-color .25s}.sk-card:hover{border-color:rgba(14,165,233,.25)}
+.sk-icon{width:36px;height:36px;border-radius:9px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.sk-cat{font-weight:700;font-size:.92rem;margin-bottom:12px}
+.sk-pills{display:flex;flex-wrap:wrap;gap:6px}
+.sk-pill{font-size:.72rem;padding:3px 9px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-family:'JetBrains Mono',monospace}
+.sk-pill.hot{background:rgba(14,165,233,.07);border-color:rgba(14,165,233,.18);color:var(--blue2)}
+#parcours{background:var(--bg1)}
+.tl{max-width:680px}
+.tl-item{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:40px;position:relative}
+.tl-item::before{content:'';position:absolute;left:139px;top:10px;bottom:-30px;width:1px;background:linear-gradient(to bottom,rgba(14,165,233,.3),transparent)}.tl-item:last-child::before{display:none}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--dim);padding-top:4px;text-align:right;line-height:1.4}
+.tl-content{position:relative}
+.tl-content::before{content:'';position:absolute;left:-16px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px rgba(14,165,233,.4);border:2px solid var(--bg1)}
+.tl-role{font-weight:700;font-size:1rem;margin-bottom:2px}
+.tl-co{font-size:.85rem;color:var(--cyan);font-weight:600;margin-bottom:8px}
+.tl-body{font-size:.88rem;color:var(--muted);line-height:1.65}
+.tl-edu{opacity:.65}
+#contact{background:var(--bg)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-info-block{padding:32px;background:var(--bg2);border:1px solid var(--border);border-radius:16px}
+.ci-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--border)}.ci-row:last-child{border-bottom:none}
+.ci-icon{width:36px;height:36px;border-radius:9px;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.15);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.ci-text label{display:block;font-size:.7rem;color:var(--dim);margin-bottom:2px}
+.ci-text span{font-size:.92rem;font-weight:500}
+.avail-card{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2);border-radius:var(--r);padding:28px}
+.avail-dot{width:10px;height:10px;border-radius:50%;background:var(--green);animation:blink 1.8s infinite;display:inline-block;margin-right:8px}
+.avail-title{font-weight:700;font-size:1.05rem;margin-bottom:10px}
+.avail-text{font-size:.9rem;color:var(--muted);line-height:1.65;margin-bottom:20px}
+.avail-cta{display:inline-block;background:var(--green);color:#fff;padding:11px 24px;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s}.avail-cta:hover{background:#0EA572;transform:translateY(-2px)}
+footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--dim);font-size:.8rem}
+footer span{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}.reveal.up{opacity:1;transform:translateY(0)}
+/* ADD REAL SCREENSHOTS: Replace each .phone-screen content with an <img> tag */
+/* Example: <div class="phone-screen"><img src="screenshot-coxer.png" style="width:100%;height:100%;object-fit:cover"/></div> */
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.stack-card{display:none}.pb-inner,.pb-inner.rev{grid-template-columns:1fr;direction:ltr}.phone-wrap{margin-bottom:40px}.skills-grid{grid-template-columns:1fr 1fr}.contact-wrap{grid-template-columns:1fr}.metrics-grid{grid-template-columns:1fr 1fr;gap:16px}.mg-item{border-right:none;border-bottom:1px solid var(--border);padding:16px 0;text-align:left}.mg-item:last-child{border-bottom:none}.nav-links{display:none}}
+@media(max-width:560px){.skills-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="cursor-glow" id="glow"></div>
+<nav id="nav">
+  <div class="nav-inner">
+    <span class="logo">oumar<span>.</span>dev</span>
+    <ul class="nav-links"><li><a href="#projects">Projets</a></li><li><a href="#skills">Stack</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#contact">Contact</a></li></ul>
+    <a href="https://wa.me/221773719259?text=Bonjour%20Oumar%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio." target="_blank" class="nav-cta">💬 WhatsApp</a>
+  </div>
+</nav>
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Disponible — Missions freelance</div>
+      <h1>Développeur<br/><em>Full-Stack</em><br/>&amp; Mobile</h1>
+      <p class="hero-sub">Je conçois et déploie des applications React Native et des plateformes SaaS — de l'architecture API jusqu'à la mise en production. Basé à Dakar, opérationnel partout.</p>
+      <div class="hero-actions"><a href="#projects" class="btn-main">Voir mes réalisations</a><a href="https://wa.me/221773719259?text=Bonjour%20Oumar%2C%20je%20souhaite%20discuter%20d%27un%20projet." target="_blank" class="btn-out">💬 WhatsApp</a></div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-n">5<span>+</span></div><div class="stat-l">Années d'expérience</div></div>
+        <div class="stat"><div class="stat-n">350<span>+</span></div><div class="stat-l">Utilisateurs actifs</div></div>
+        <div class="stat"><div class="stat-n">4</div><div class="stat-l">Produits SaaS fondés</div></div>
+        <div class="stat"><div class="stat-n">3</div><div class="stat-l">Apps en production</div></div>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="sc-title">// stack principal</div>
+      <div class="sc-line"><div class="sc-dot" style="background:#61DAFB"></div><div class="sc-label">Mobile</div><div class="sc-val" style="color:#61DAFB">React Native</div></div>
+      <div class="sc-line"><div class="sc-dot" style="background:#0EA5E9"></div><div class="sc-label">Frontend</div><div class="sc-val" style="color:#0EA5E9">Next.js · React</div></div>
+      <div class="sc-line"><div class="sc-dot" style="background:#68A063"></div><div class="sc-label">Backend</div><div class="sc-val" style="color:#68A063">Node.js · Express</div></div>
+      <div class="sc-line"><div class="sc-dot" style="background:#336791"></div><div class="sc-label">Database</div><div class="sc-val" style="color:#336791">PostgreSQL · Supabase</div></div>
+      <div class="sc-line"><div class="sc-dot" style="background:#10B981"></div><div class="sc-label">Paiements</div><div class="sc-val" style="color:#10B981">Mobile Money APIs</div></div>
+      <div class="sc-line"><div class="sc-dot" style="background:#A78BFA"></div><div class="sc-label">IA</div><div class="sc-val" style="color:#A78BFA">OpenAI · HuggingFace · RAG</div></div>
+      <div class="sc-line"><div class="sc-dot" style="background:#F59E0B"></div><div class="sc-label">DevOps</div><div class="sc-val" style="color:#FCD34D">Vercel · CI/CD · Git</div></div>
+      <div class="float-badge" style="top:-16px;right:-20px">TypeScript ✓</div>
+      <div class="float-badge" style="bottom:20px;left:-24px">Embeddings · RAG ✓</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="sec-label reveal">Réalisations</div>
+    <h2 class="reveal">Projets &amp; Produits SaaS</h2>
+    <p class="sec-sub reveal">Quatre produits réels — conçus, architecturés et déployés seul, du brief initial à la mise en production.</p>
+
+    <!-- COXER -->
+    <div class="project-block reveal">
+      <div class="pb-inner">
+        <div class="pb-meta">
+          <div class="pb-tag tag-live">En production</div>
+          <div class="pb-name">Coxer</div>
+          <div class="pb-type">Plateforme de covoiturage inter-urbain — Mobile iOS/Android + Web</div>
+          <p class="pb-desc">Application mobile cross-platform et plateforme web pour la mise en relation conducteurs/passagers sur les trajets inter-urbains. Plus de 350 utilisateurs actifs, 200 trajets réalisés depuis le lancement — conçu, développé et déployé en solo.</p>
+          <div class="cs-blocks">
+            <div class="cs-block"><div class="cs-block-label">🎯 Défi technique principal</div><div class="cs-block-text">Concevoir un <strong>algorithme de scoring avancé</strong> pour le matching conducteur/passager : critères de trajet, préférences, réputation, horaires — avec un système de <strong>notifications ciblées</strong> vers les conducteurs qualifiés uniquement, garantissant un taux de compatibilité optimal.</div></div>
+            <div class="cs-block"><div class="cs-block-label">⚙️ Architecture</div><div class="cs-block-text">API RESTful Node.js avec <strong>wallet sécurisé</strong>, gestion des transactions et remboursements. Application React Native (navigation multi-tab, géolocalisation, push notifications). Pipeline CI/CD, déploiement continu Vercel.</div></div>
+            <div class="cs-block"><div class="cs-block-label">📈 Résultats</div><div class="cs-block-text"><strong>350+ utilisateurs</strong> inscrits · <strong>200+ trajets</strong> réalisés · App publique iOS &amp; Android · Équipe marketing active · Business model structuré, phase de validation des métriques en cours.</div></div>
+          </div>
+          <div class="pb-stack"><span class="stag hi">React Native</span><span class="stag hi">Next.js</span><span class="stag">Node.js</span><span class="stag">Express</span><span class="stag">PostgreSQL</span><span class="stag">Supabase</span><span class="stag">TailwindCSS</span><span class="stag">Vercel</span><span class="stag">CI/CD</span><span class="stag">JWT Auth</span></div>
+          <div class="pb-links"><a href="https://coxer.app" target="_blank" class="pb-link primary">↗ coxer.app</a><a href="https://wa.me/221773719259?text=Bonjour%20Oumar%2C%20je%20souhaite%20une%20d%C3%A9mo%20de%20Coxer." target="_blank" class="pb-link ghost">💬 Demander une démo</a></div>
+        </div>
+        <div class="phone-wrap">
+          <div class="phone"><div class="phone-screen"><div class="screen-coxer">
+            <div class="app-header"><span class="app-logo">COXER</span><div class="app-notif">🔔</div></div>
+            <div class="map-zone">
+              <div class="map-dot" style="top:35%;left:25%"></div>
+              <div class="map-line"></div>
+              <div class="map-dest"></div>
+              <div style="position:absolute;top:8px;left:10px;font-size:.55rem;color:var(--cyan);font-family:'JetBrains Mono',monospace">Dakar → Thiès</div>
+              <div style="position:absolute;bottom:8px;left:10px;font-size:.52rem;color:var(--dim)">3 conducteurs disponibles</div>
+            </div>
+            <div class="trip-card">
+              <div class="trip-row"><span class="trip-label">Départ</span><span class="trip-val">Dakar, Plateau</span></div>
+              <div class="trip-row"><span class="trip-label">Arrivée</span><span class="trip-val">Thiès Centre</span></div>
+              <div class="trip-row"><span class="trip-label">Score matching</span><span class="score-badge">98 / 100</span></div>
+              <div class="trip-row"><span class="trip-label">Tarif</span><span class="trip-val green">2 500 F</span></div>
+            </div>
+            <div class="bottom-bar"><div class="btn-sm main">Réserver</div><div class="btn-sm sec">Détails</div></div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BILL-CONNECT -->
+    <div class="project-block reveal">
+      <div class="pb-inner rev">
+        <div class="phone-wrap">
+          <div class="phone"><div class="phone-screen"><div class="screen-bill">
+            <div class="bill-balance"><div class="bill-bal-label">Encaissé ce mois</div><div class="bill-bal-val">847 500 F</div><div class="bill-bal-sub">↑ +23% vs mois dernier</div></div>
+            <div class="operators"><div class="op-chip wave"><span>Wave</span>connecté</div><div class="op-chip orange"><span>Orange</span>connecté</div><div class="op-chip free"><span>Free</span>connecté</div></div>
+            <div class="pay-link-box"><div class="pay-link-label">🔗 Lien de paiement unique</div><div class="pay-link-url">bill-connect.com/pay/boutique-alpha</div></div>
+            <div class="bill-txn"><div class="txn-info"><div class="txn-name">Moussa Diallo</div><div class="txn-date">Aujourd'hui, 14:32</div></div><div class="txn-amt">+15 000 F</div></div>
+            <div class="bill-txn"><div class="txn-info"><div class="txn-name">Fatou Ndiaye</div><div class="txn-date">Aujourd'hui, 11:15</div></div><div class="txn-amt">+8 500 F</div></div>
+            <div class="bill-txn"><div class="txn-info"><div class="txn-name">Ibou Sarr</div><div class="txn-date">Hier, 16:40</div></div><div class="txn-amt">+32 000 F</div></div>
+          </div></div></div>
+        </div>
+        <div class="pb-meta">
+          <div class="pb-tag tag-dev">En développement — URL live</div>
+          <div class="pb-name">Bill-Connect</div>
+          <div class="pb-type">Infrastructure de paiement pour commerçants — Agrégateur Mobile Money</div>
+          <p class="pb-desc">Plateforme permettant à tout commerçant de recevoir des paiements depuis tous les opérateurs Mobile Money via un lien unique. Chaque commerçant configure ses propres clés API — Bill-Connect agrège et réconcilie en temps réel.</p>
+          <div class="cs-blocks">
+            <div class="cs-block"><div class="cs-block-label">🎯 Innovation clé</div><div class="cs-block-text">Un <strong>lien de paiement unique</strong> qui s'adapte automatiquement à l'opérateur du payeur (Wave, Orange Money, Free Money). Fonctionnalité rare : le commerçant peut <strong>configurer le partage des frais</strong> entre vendeur et acheteur — différenciateur fort sur le marché local.</div></div>
+            <div class="cs-block"><div class="cs-block-label">⚙️ Modèle &amp; Architecture</div><div class="cs-block-text">Système d'agrégation avec <strong>clés API isolées par commerçant</strong>. Business model : abonnement mensuel + commission <strong>0,25% par transaction</strong> (option pay-as-you-go). CRM de suivi des encaissements intégré, automatisation des rappels.</div></div>
+          </div>
+          <div class="pb-stack"><span class="stag hi">React Native</span><span class="stag hi">Next.js</span><span class="stag">Node.js</span><span class="stag">Supabase</span><span class="stag">Wave API</span><span class="stag">Orange Money API</span><span class="stag">Free Money API</span><span class="stag">PostgreSQL</span></div>
+          <div class="pb-links"><a href="https://wa.me/221773719259?text=Bonjour%20Oumar%2C%20je%20souhaite%20acc%C3%A9der%20%C3%A0%20la%20d%C3%A9mo%20de%20Bill-Connect." target="_blank" class="pb-link primary">💬 Demander l'accès démo</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATAINSIGHT -->
+    <div class="project-block reveal">
+      <div class="pb-inner">
+        <div class="pb-meta">
+          <div class="pb-tag tag-client">Mission client · Prototype livré · Evolisque (France)</div>
+          <div class="pb-name">DataInsight</div>
+          <div class="pb-type">SaaS IA — Analyse conversationnelle de fichiers big data jusqu'à 100 MB</div>
+          <p class="pb-desc">Outil SaaS développé pour un client français. Permet d'interroger en langage naturel des fichiers CSV/JSON de grande taille (jusqu'à 100 000 lignes) là où les IA classiques échouent — grâce à un pipeline RAG optimisé pour la rapidité et le coût.</p>
+          <div class="cs-blocks">
+            <div class="cs-block"><div class="cs-block-label">🎯 Problème résolu</div><div class="cs-block-text">ChatGPT et consorts sont inutilisables sur des fichiers de <strong>100 000 lignes</strong> : context window dépassée, coût prohibitif, latence. DataInsight traite ces volumes en secondes via <strong>chunking, vectorisation et retrieval ciblé</strong> — pour 0,04$ par requête en moyenne.</div></div>
+            <div class="cs-block"><div class="cs-block-label">⚙️ Pipeline technique</div><div class="cs-block-text"><strong>RAG complet</strong> : parsing → chunking → embeddings (OpenAI ada-002 ou HuggingFace selon budget) → stockage vectoriel → retrieval sémantique → génération streamée. <strong>Batch streaming</strong> pour les gros volumes. Intégration <strong>MCP Google Drive</strong> pour la sauvegarde des rapports. Optimisation token : <strong>5$ = 100+ requêtes</strong> sur 100k lignes.</div></div>
+          </div>
+          <div class="pb-stack"><span class="stag hi">RAG Pipeline</span><span class="stag hi">Embeddings</span><span class="stag hi">OpenAI API</span><span class="stag">HuggingFace</span><span class="stag">Vector DB</span><span class="stag">Chunking</span><span class="stag">Batch Streaming</span><span class="stag">React.js</span><span class="stag">Node.js</span><span class="stag">Python</span><span class="stag">MCP</span></div>
+          <div class="pb-links"><a href="https://wa.me/221773719259?text=Bonjour%20Oumar%2C%20je%20souhaite%20voir%20la%20d%C3%A9mo%20de%20DataInsight." target="_blank" class="pb-link ghost">💬 Voir la démo technique</a></div>
+        </div>
+        <div class="phone-wrap">
+          <div class="phone"><div class="phone-screen"><div class="screen-data">
+            <div class="chat-head"><div class="ai-avatar">AI</div><div><div class="chat-name">DataInsight</div><div class="chat-status">● En ligne</div></div></div>
+            <div class="file-chip"><div style="font-size:.75rem">📊</div><div class="file-info"><div class="file-name">transactions_2024.csv</div><div class="file-size">87 MB · 104 320 lignes</div></div></div>
+            <div class="msg user">Quels sont les 3 produits avec le plus fort taux de retour ?</div>
+            <div class="msg ai"><strong>Analyse de 104 320 lignes…</strong><br/>Produit A : 8,3% de retours<br/>Produit B : 7,1% de retours<br/>Produit C : 6,8% de retours<br/><span style="color:var(--dim);font-size:.55rem">⚡ 2,1s · 0,04$ consommé</span></div>
+            <div class="msg user">Montre l'évolution mensuelle de A</div>
+            <div class="typing"><span></span><span></span><span></span></div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILIZ -->
+    <div class="project-block reveal">
+      <div class="pb-inner rev">
+        <div class="phone-wrap">
+          <div class="phone"><div class="phone-screen"><div class="screen-mobiliz">
+            <div class="mob-title">Mobiliz — Flotte B2B</div><div class="mob-sub">Tableau de bord entreprise</div>
+            <div class="fleet-stats">
+              <div class="fleet-stat"><div class="fs-val">14</div><div class="fs-label">Véhicules dispos</div></div>
+              <div class="fleet-stat"><div class="fs-val amber">6</div><div class="fs-label">En mission</div></div>
+              <div class="fleet-stat"><div class="fs-val cyan">87%</div><div class="fs-label">Taux utilisation</div></div>
+              <div class="fleet-stat"><div class="fs-val green">+34%</div><div class="fs-label">ROI amortissement</div></div>
+            </div>
+            <div class="vehicle-row"><div class="veh-icon">🚛</div><div class="veh-info"><div class="veh-name">Toyota Hilux · DK-4521-A</div><div class="veh-status">Cimaf Construction · J+3</div></div><div class="veh-badge busy">Mission</div></div>
+            <div class="vehicle-row"><div class="veh-icon">🚐</div><div class="veh-info"><div class="veh-name">Mercedes Sprinter · DK-8834-B</div><div class="veh-status">Libre depuis 09h00</div></div><div class="veh-badge avail">Disponible</div></div>
+            <div class="vehicle-row"><div class="veh-icon">🚗</div><div class="veh-info"><div class="veh-name">Peugeot 308 · DK-1107-C</div><div class="veh-status">GDS Logistics · J+1</div></div><div class="veh-badge busy">Mission</div></div>
+          </div></div></div>
+        </div>
+        <div class="pb-meta">
+          <div class="pb-tag tag-client">Mission client — MVP livré</div>
+          <div class="pb-name">Mobiliz</div>
+          <div class="pb-type">Fleetshare Connect — Marketplace B2B de location inter-entreprises</div>
+          <p class="pb-desc">Plateforme permettant aux entreprises de monétiser leurs véhicules sous-utilisés (80% du temps) en les proposant aux entreprises BTP et de distribution avec besoin logistique ponctuel. MVP fonctionnel livré à un client réel.</p>
+          <div class="cs-blocks">
+            <div class="cs-block"><div class="cs-block-label">🎯 Problème métier résolu</div><div class="cs-block-text">Paradoxe fréquent en Afrique : <strong>surcharge logistique d'un côté</strong>, véhicules sous-utilisés à 80% de l'autre chez les entreprises BTP et de distribution. Mobiliz connecte offre et demande avec un cadre contractuel automatisé.</div></div>
+            <div class="cs-block"><div class="cs-block-label">⚙️ Fonctionnalités MVP</div><div class="cs-block-text"><strong>Contrats intelligents</strong> générés automatiquement à chaque réservation · Facturation automatisée · Calcul d'optimisation de l'<strong>amortissement</strong> · Dashboards temps réel · Gestion des litiges · Historique complet des missions.</div></div>
+          </div>
+          <div class="pb-stack"><span class="stag hi">React.js</span><span class="stag">Node.js</span><span class="stag">PostgreSQL</span><span class="stag">Supabase</span><span class="stag">Contrats auto</span><span class="stag">API Géoloc</span><span class="stag">TailwindCSS</span></div>
+          <div class="pb-links"><a href="https://wa.me/221773719259?text=Bonjour%20Oumar%2C%20je%20souhaite%20voir%20le%20MVP%20de%20Mobiliz." target="_blank" class="pb-link ghost">💬 Voir le MVP</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics-strip">
+  <div class="container">
+    <div class="metrics-grid reveal">
+      <div class="mg-item"><div class="mg-n">350<em>+</em></div><div class="mg-l">Utilisateurs actifs — Coxer</div></div>
+      <div class="mg-item"><div class="mg-n">200<em>+</em></div><div class="mg-l">Trajets inter-urbains réalisés</div></div>
+      <div class="mg-item"><div class="mg-n">100<em>k</em></div><div class="mg-l">Lignes traitées — DataInsight</div></div>
+      <div class="mg-item"><div class="mg-n">0.04<em>$</em></div><div class="mg-l">Coût moyen par requête IA</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-label reveal">Stack technique</div>
+    <h2 class="reveal">Compétences</h2>
+    <p class="sec-sub reveal">Un stack moderne maîtrisé de bout en bout — du composant mobile à l'infrastructure cloud.</p>
+    <div class="skills-grid">
+      <div class="sk-card reveal"><div class="sk-icon" style="background:rgba(97,218,251,.1)">📱</div><div class="sk-cat">Développement Mobile</div><div class="sk-pills"><span class="sk-pill hot">React Native</span><span class="sk-pill hot">iOS &amp; Android</span><span class="sk-pill">React Navigation</span><span class="sk-pill">Push Notifications</span><span class="sk-pill">Géolocalisation</span><span class="sk-pill">Expo</span></div></div>
+      <div class="sk-card reveal"><div class="sk-icon" style="background:rgba(14,165,233,.1)">🖥️</div><div class="sk-cat">Frontend Web</div><div class="sk-pills"><span class="sk-pill hot">Next.js</span><span class="sk-pill hot">React.js</span><span class="sk-pill hot">TypeScript</span><span class="sk-pill">JavaScript ES6+</span><span class="sk-pill">TailwindCSS</span><span class="sk-pill">HTML5/CSS3</span></div></div>
+      <div class="sk-card reveal"><div class="sk-icon" style="background:rgba(104,160,99,.1)">⚙️</div><div class="sk-cat">Backend &amp; API</div><div class="sk-pills"><span class="sk-pill hot">Node.js</span><span class="sk-pill">Express.js</span><span class="sk-pill">REST API</span><span class="sk-pill">PostgreSQL</span><span class="sk-pill">Supabase</span><span class="sk-pill">JWT Auth</span></div></div>
+      <div class="sk-card reveal"><div class="sk-icon" style="background:rgba(124,58,237,.1)">🤖</div><div class="sk-cat">IA &amp; Data</div><div class="sk-pills"><span class="sk-pill hot">RAG Pipeline</span><span class="sk-pill hot">Embeddings</span><span class="sk-pill hot">OpenAI API</span><span class="sk-pill">HuggingFace</span><span class="sk-pill">Vector DB</span><span class="sk-pill">Python · Pandas</span><span class="sk-pill">MCP</span></div></div>
+      <div class="sk-card reveal"><div class="sk-icon" style="background:rgba(16,185,129,.1)">💳</div><div class="sk-cat">Paiements Africa</div><div class="sk-pills"><span class="sk-pill hot">Wave API</span><span class="sk-pill hot">Orange Money</span><span class="sk-pill hot">Free Money</span><span class="sk-pill">Agrégation</span><span class="sk-pill">Wallet sécurisé</span><span class="sk-pill">Réconciliation</span></div></div>
+      <div class="sk-card reveal"><div class="sk-icon" style="background:rgba(245,158,11,.1)">🚀</div><div class="sk-cat">DevOps &amp; Outils</div><div class="sk-pills"><span class="sk-pill hot">Git / GitHub</span><span class="sk-pill">Vercel</span><span class="sk-pill">CI/CD</span><span class="sk-pill">Docker</span><span class="sk-pill">Postman</span><span class="sk-pill">WordPress</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="container">
+    <div class="sec-label reveal">Parcours</div>
+    <h2 class="reveal">Expérience</h2>
+    <p class="sec-sub reveal">5 ans entre entrepreneuriat tech, développement produit et support B2B en fintech.</p>
+    <div class="tl reveal">
+      <div class="tl-item"><div class="tl-date">Déc. 2025<br/>Présent</div><div class="tl-content"><div class="tl-role">Fondateur &amp; Développeur Full-Stack / Mobile</div><div class="tl-co">COXER — Covoiturage inter-urbain</div><div class="tl-body">Développement solo de l'application mobile React Native et de la plateforme web. Conception de l'algorithme de scoring/matching, wallet sécurisé, CI/CD. 350+ utilisateurs en production.</div></div></div>
+      <div class="tl-item"><div class="tl-date">Août 2023<br/>Mars 2025</div><div class="tl-content"><div class="tl-role">CEO – Tech Manager</div><div class="tl-co">IIA-SUARL / INDIKO</div><div class="tl-body">Développement &amp; déploiement INDIKO.biz avec intégration CRM/ERP. Supervision équipe technique (5 personnes), coordination projets digitaux.</div></div></div>
+      <div class="tl-item"><div class="tl-date">Fév. 2022<br/>Juin 2023</div><div class="tl-content"><div class="tl-role">Responsable Support Client B2B</div><div class="tl-co">JULAYA — Fintech</div><div class="tl-body">Pilotage support multicanal, onboarding &amp; formation clients, documentation technique, suivi SLA/KPI.</div></div></div>
+      <div class="tl-item"><div class="tl-date">Août 2019<br/>Août 2021</div><div class="tl-content"><div class="tl-role">Support Technico-Commercial</div><div class="tl-co">SONATEL</div><div class="tl-body">Assistance technique N1 &amp; N2, reporting KPI, amélioration continue de la qualité de service.</div></div></div>
+      <div class="tl-item tl-edu"><div class="tl-date">2016<br/>2018</div><div class="tl-content"><div class="tl-role">Diplôme d'Ingénieur — Informatique &amp; Télécoms</div><div class="tl-co">ESMT — École Supérieure Multinationale des Télécommunications, Dakar</div></div></div>
+      <div class="tl-item tl-edu"><div class="tl-date">2014<br/>2016</div><div class="tl-content"><div class="tl-role">DUT — Réseaux &amp; Systèmes Informatiques</div><div class="tl-co">UCAO — Université Catholique de l'Afrique de l'Ouest</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-label reveal">Contact</div>
+    <h2 class="reveal">Travaillons ensemble</h2>
+    <p class="sec-sub reveal">Disponible pour des missions freelance en développement mobile et Full-Stack.</p>
+    <div class="contact-wrap">
+      <div class="contact-info-block reveal">
+        <div class="ci-row"><div class="ci-icon">✉️</div><div class="ci-text"><label>Email</label><span>tourekunda95@gmail.com</span></div></div>
+        <div class="ci-row"><div class="ci-icon">📞</div><div class="ci-text"><label>Téléphone</label><span>+221 77 371 92 59</span></div></div>
+        <div class="ci-row"><div class="ci-icon">📍</div><div class="ci-text"><label>Localisation</label><span>Yoff, Dakar — Sénégal</span></div></div>
+        <div class="ci-row"><div class="ci-icon">🌍</div><div class="ci-text"><label>Langues</label><span>Français (natif) · Anglais (courant)</span></div></div>
+        <div class="ci-row"><div class="ci-icon">🌐</div><div class="ci-text"><label>App en production</label><span>coxer.app</span></div></div>
+      </div>
+      <div class="avail-card reveal">
+        <div class="avail-title"><span class="avail-dot"></span>Envoyez-moi un message</div>
+        <p class="avail-text">Remplissez ce formulaire — je vous réponds dans les 24h. Ou contactez-moi directement sur WhatsApp.</p>
+        <form action="https://formspree.io/f/mnjojzrb" method="POST" id="contact-form">
+          <div style="margin-bottom:12px">
+            <input type="text" name="name" placeholder="Votre nom" required style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:11px 14px;color:#F0F6FF;font-family:Outfit,sans-serif;font-size:.9rem;outline:none;transition:border-color .2s" onfocus="this.style.borderColor='#0EA5E9'" onblur="this.style.borderColor='rgba(255,255,255,.12)'"/>
+          </div>
+          <div style="margin-bottom:12px">
+            <input type="email" name="email" placeholder="Votre email" required style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:11px 14px;color:#F0F6FF;font-family:Outfit,sans-serif;font-size:.9rem;outline:none;transition:border-color .2s" onfocus="this.style.borderColor='#0EA5E9'" onblur="this.style.borderColor='rgba(255,255,255,.12)'"/>
+          </div>
+          <div style="margin-bottom:16px">
+            <textarea name="message" placeholder="Décrivez votre projet en quelques lignes..." required rows="4" style="width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:11px 14px;color:#F0F6FF;font-family:Outfit,sans-serif;font-size:.9rem;outline:none;resize:vertical;transition:border-color .2s" onfocus="this.style.borderColor='#0EA5E9'" onblur="this.style.borderColor='rgba(255,255,255,.12)'"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="submit" id="form-btn" style="flex:1;background:#10B981;color:#fff;padding:11px 24px;border-radius:9px;font-weight:700;font-size:.9rem;border:none;cursor:pointer;font-family:Outfit,sans-serif;transition:all .2s">Envoyer le message →</button>
+            <a href="https://wa.me/221773719259?text=Bonjour%20Oumar%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio." target="_blank" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.3);color:#4ADE80;padding:11px 18px;border-radius:9px;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap">💬 WhatsApp</a>
+          </div>
+          <div id="form-ok" style="display:none;margin-top:14px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);border-radius:8px;padding:12px 16px;color:#34D399;font-size:.88rem">✅ Message envoyé ! Je vous réponds dans les 24h.</div>
+          <div id="form-err" style="display:none;margin-top:14px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:12px 16px;color:#F87171;font-size:.88rem">❌ Erreur. Contactez-moi directement sur WhatsApp.</div>
+        </form>
+      </div>
+      </div>
+  </div>
+</section>
+
+<footer><div class="container"><p>© 2026 <span>Oumar Touré</span> — Développeur Full-
